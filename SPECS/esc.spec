@@ -1,6 +1,6 @@
 Name: esc 
 Version: 1.1.0
-Release: 25%{?dist} 
+Release: 27%{?dist} 
 Summary: Enterprise Security Client Smart Card Client
 License: GPL+
 URL: http://directory.fedoraproject.org/wiki/CoolKey 
@@ -37,6 +37,7 @@ Patch18: esc-1.1.0-fix18.patch
 Patch19: esc-1.1.0-fix19.patch
 Patch20: esc-1.1.0-fix20.patch
 Patch21: esc-1.1.0-fix21.patch
+Patch22: esc-1.1.0-fix22.patch
 
 BuildRequires: doxygen fontconfig-devel freetype-devel >= 2.1
 BuildRequires: glib2-devel libIDL-devel atk-devel gtk2-devel libjpeg-devel
@@ -74,7 +75,7 @@ AutoReqProv: 0
 %define escrpmdir rpm
 %define escxulchromeicons %{escxuldir}/chrome/icons/default
 %define escdaemon escd
-%define geckoversion 24.0
+%define geckoversion 24.2.0
 
 Source0: http://pki.fedoraproject.org/pki/sources/%name/%{escname}.tar.bz2 
 Source1: http://pki.fedoraproject.org/pki/sources/%name/esc
@@ -113,6 +114,7 @@ cryptographic smartcards.
 %patch19 -p1 -b .fix19 
 %patch20 -p1 -b .fix20
 %patch21 -p1 -b .fix21
+%patch22 -p1 -b .fix22
 
 %build
 
@@ -252,6 +254,14 @@ if [ -x %{_bindir}/gtk-update-icon-cache ]; then
 fi
 
 %changelog
+* Mon Jan 06 2014 Jack Magne <jmagne@redhat.com> - 1.1.0-27
+- Resolves: Bug 1048856 - esc does not build on RHEL 7
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.1.0-27
+- Mass rebuild 2013-12-27
+
+* Wed Nov 27 2013 Jack Magne <jmagne@redhat.com>=1.1.0-26
+- Resolves: #1033779 - Mouse move on a locked screen display Smart Card Manager smart card insert/removal event notifications.
+- Resolves: #1033220 - ESC phone home/authentication dialog should pop it to top of window stack to get focus
 * Thu Nov 7 2013 Jack Magne <jmagne@redhat.com>=1.1.0-25
 - Resolves: #1027777 - rebuild esc against new xulrunner (ESR24).
 * Mon Nov 4  2013 Jack Magne <jmagne@redhat.com>=1.1.0-24
