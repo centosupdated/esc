@@ -1,0 +1,12 @@
+diff -up ./esc/src/lib/NssHttpClient/httpClientNss.cpp.fix31 ./esc/src/lib/NssHttpClient/httpClientNss.cpp
+--- ./esc/src/lib/NssHttpClient/httpClientNss.cpp.fix31	2019-08-05 21:23:00.039978883 -0400
++++ ./esc/src/lib/NssHttpClient/httpClientNss.cpp	2019-08-05 21:23:16.191900530 -0400
+@@ -130,6 +130,8 @@ PSHttpResponse *HttpClientNss::httpSendC
+  
+     request.addHeader( "Content-Type", "text/plain" );
+ 
++    request.setMethod(method);
++
+     if(cb)
+     {
+         request.setChunkedCallback(cb);
