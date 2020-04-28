@@ -1,6 +1,6 @@
 Name: esc 
 Version: 1.1.2
-Release: 7%{?dist}
+Release: 11%{?dist}
 Summary: Enterprise Security Client Smart Card Client
 License: GPL+
 URL: http://directory.fedora.redhat.com/wiki/CoolKey 
@@ -11,6 +11,8 @@ Patch1: esc-1.1.2-fix1.patch
 Patch2: esc-1.1.2-fix2.patch
 Patch3: esc-1.1.2-fix3.patch
 Patch4: esc-1.1.2-fix4.patch
+Patch5: esc-1.1.2-fix5.patch
+Patch6: esc-1.1.2-fix6.patch
 
 
 #BuildRequires: doxygen fontconfig-devel
@@ -73,6 +75,8 @@ cryptographic smartcards.
 %patch2 -p1 -b .fix2
 %patch3 -p1 -b .fix3
 %patch4 -p1 -b .fix4
+%patch5 -p1 -b .fix5
+%patch6 -p1 -b .fix6
 
 
 %build
@@ -141,6 +145,18 @@ cp %{escname}/esc/LICENSE $RPM_BUILD_ROOT/%{docdir}
 %{_datadir}/%{appdir}/esc.desktop
 
 %changelog
+* Wed Nov 13 2019 Jack Magne <jmagne@redhat.com> - 1.1.2-11
+- Resolves: rhbz#1724787 - ESC - HTTP GET Requests incorrectly Being Sent To TPS for Token Operations [8.2] 
+- Resolves: rhbz#1734117 - ESC does not detect/recognize both clean and formatted (with phone home) smart cards
+- Resolves: rhbz#1733645 - Gemalto, CAC, SCP01 cards are not detected by HP keyboard KUS1206 with builtin smartcard reader
+* Fri Jun 14 2019 Jack Magne <jmagne@redhat.com> - 1.1.2-10
+- Resolves: rhbz#1679659 - esc changes blocked until gating tests are added.
+- Added notification list in yaml file, so entities are notified of changes.
+* Thu Apr 25 2019 Jack Magne <jmagne@redhat.com> - 1.1.2-9
+- Resolves:  rhbz#1679659 - esc changes blocked until gating tests are added
+- Fixed the gating test string to adhere to format.
+* Mon Apr 15 2019 Jack Magne <jmagne@redhat.com> - 1.1.2-8
+- Resolves:  rhbz#1679659 - esc changes blocked until gating tests are added
 * Fri Feb 01 2019 Jack Magne <jmagne@redhat.com> - 1.1.2-7
 - #Related: Bug 1596915 - Remove XULRunner from ESC. Minor launch 
 - script fix.
