@@ -1,6 +1,6 @@
 Name: esc 
 Version: 1.1.2
-Release: 11%{?dist}
+Release: 12%{?dist}
 Summary: Enterprise Security Client Smart Card Client
 License: GPL+
 URL: http://directory.fedora.redhat.com/wiki/CoolKey 
@@ -13,6 +13,7 @@ Patch3: esc-1.1.2-fix3.patch
 Patch4: esc-1.1.2-fix4.patch
 Patch5: esc-1.1.2-fix5.patch
 Patch6: esc-1.1.2-fix6.patch
+Patch7: esc-1.1.2-fix7.patch
 
 
 #BuildRequires: doxygen fontconfig-devel
@@ -77,6 +78,7 @@ cryptographic smartcards.
 %patch4 -p1 -b .fix4
 %patch5 -p1 -b .fix5
 %patch6 -p1 -b .fix6
+%patch7 -p1 -b .fix7
 
 
 %build
@@ -145,6 +147,10 @@ cp %{escname}/esc/LICENSE $RPM_BUILD_ROOT/%{docdir}
 %{_datadir}/%{appdir}/esc.desktop
 
 %changelog
+* Sat May 30 2020 Jack Magne <jmagne@redhat.com> - 1.1.2-12
+- Resolves: rhbz#1646486 - alt tokens not detected by ESC
+- Resolves: rhbz#1774750 - ESC's unusual behavior after formatting a blank Gemalto token
+- Resolves: rhbz#1774770 - After formatting a Gemalto/SCP03 token, ESC shows incorrect Issuer, Issued To, Status, and Token ID details
 * Wed Nov 13 2019 Jack Magne <jmagne@redhat.com> - 1.1.2-11
 - Resolves: rhbz#1724787 - ESC - HTTP GET Requests incorrectly Being Sent To TPS for Token Operations [8.2] 
 - Resolves: rhbz#1734117 - ESC does not detect/recognize both clean and formatted (with phone home) smart cards
