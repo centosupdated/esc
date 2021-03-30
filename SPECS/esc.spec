@@ -1,6 +1,6 @@
 Name: esc 
 Version: 1.1.2
-Release: 12%{?dist}
+Release: 15%{?dist}
 Summary: Enterprise Security Client Smart Card Client
 License: GPL+
 URL: http://directory.fedora.redhat.com/wiki/CoolKey 
@@ -14,6 +14,9 @@ Patch4: esc-1.1.2-fix4.patch
 Patch5: esc-1.1.2-fix5.patch
 Patch6: esc-1.1.2-fix6.patch
 Patch7: esc-1.1.2-fix7.patch
+Patch8: esc-1.1.2-fix8.patch
+Patch9: esc-1.1.2-fix9.patch
+Patch10: esc-1.1.2-fix10.patch
 
 
 #BuildRequires: doxygen fontconfig-devel
@@ -79,6 +82,9 @@ cryptographic smartcards.
 %patch5 -p1 -b .fix5
 %patch6 -p1 -b .fix6
 %patch7 -p1 -b .fix7
+%patch8 -p1 -b .fix8
+%patch9 -p1 -b .fix9
+%patch10 -p1 -b .fix10
 
 
 %build
@@ -147,6 +153,12 @@ cp %{escname}/esc/LICENSE $RPM_BUILD_ROOT/%{docdir}
 %{_datadir}/%{appdir}/esc.desktop
 
 %changelog
+* Mon Nov 23 2020 Jack Magne <jmagne@redhat.com> - 1.1.2-15
+- Resolves: rhbz#1870715 - HP Keyboard does not list the certificates on an enrolled smart card.
+* Fri Aug 07 2020 Jack Magne <jmagne@redhat.com> - 1.1.2-14
+- Resolves: rhbz#1848629 - Smartcard is not detected by esc. Ammendment to bug fix.
+* Fri Aug 07 2020 Jack Magne <jmagne@redhat.com> - 1.1.2-13
+- Resolves: rhbz#1848629 - Smartcard is not detected by esc
 * Sat May 30 2020 Jack Magne <jmagne@redhat.com> - 1.1.2-12
 - Resolves: rhbz#1646486 - alt tokens not detected by ESC
 - Resolves: rhbz#1774750 - ESC's unusual behavior after formatting a blank Gemalto token
