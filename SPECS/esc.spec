@@ -1,6 +1,6 @@
 Name: esc 
 Version: 1.1.2
-Release: 17%{?dist}
+Release: 18%{?dist}
 Summary: Enterprise Security Client Smart Card Client
 License: GPL+
 URL: http://directory.fedora.redhat.com/wiki/CoolKey 
@@ -153,11 +153,11 @@ cp %{escname}/esc/LICENSE $RPM_BUILD_ROOT/%{docdir}
 %{_datadir}/%{appdir}/esc.desktop
 
 %changelog
-* Mon Mar 15 2021 Jack Magne <jmagne@redhat.com> - 1.1.2-17
-- Resolves: rhbz#1924088- HP Keyboard does not list the certificates on an enrolled smart card.
-- Provide proper tag in build.
+* Tue Mar 30 2021 Jack Magne <jmagne@redhat.com> - 1.1.2-18
+- Related: rhbz#1870715 - HP Keyboard does not list the certificates on an enrolled smart card.
+- Re-spin with greater release number, to apease tps tests.
 * Mon Nov 23 2020 Jack Magne <jmagne@redhat.com> - 1.1.2-15
-- Resolves: rhbz#1924088- HP Keyboard does not list the certificates on an enrolled smart card.
+- Resolves: rhbz#1870715 - HP Keyboard does not list the certificates on an enrolled smart card.
 * Fri Aug 07 2020 Jack Magne <jmagne@redhat.com> - 1.1.2-14
 - Resolves: rhbz#1848629 - Smartcard is not detected by esc. Ammendment to bug fix.
 * Fri Aug 07 2020 Jack Magne <jmagne@redhat.com> - 1.1.2-13
