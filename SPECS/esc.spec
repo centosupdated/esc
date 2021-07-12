@@ -1,6 +1,6 @@
 Name: esc 
 Version: 1.1.2
-Release: 21%{?dist}
+Release: 23%{?dist}
 Summary: Enterprise Security Client Smart Card Client
 License: GPL+
 URL: http://directory.fedora.redhat.com/wiki/CoolKey 
@@ -36,8 +36,8 @@ BuildRequires: gtk3-devel
 BuildRequires: gjs-devel
 
 
-Requires: pcsc-lite >= 1.8.23-4
-Requires: pcsc-lite-ccid >= 1.4.29-5
+Requires: pcsc-lite >= 1.8.23-4.1
+Requires: pcsc-lite-ccid >= 1.4.29-5.1
 Requires: nss nspr
 Requires: dbus
 Requires: opensc
@@ -155,6 +155,9 @@ cp %{escname}/esc/LICENSE $RPM_BUILD_ROOT/%{docdir}
 %{_datadir}/%{appdir}/esc.desktop
 
 %changelog
+* Fri Jul 02 2021 Jack Magne <jmagne@redhat.com> - 1.1.2-23
+- Resolves: rhbz#1970565 - Create explicit pcsc-lite requrement to assure recent pcsc-lite fix [rhel-8.4.0.z], bump release # respin.
+- Adjust final pcsc-lite package requirement.
 * Fri Jun 25 2021 Jack Magne <jmagne@redhat.com> - 1.1.2-21
 - Resolves: rhbz#1970565 - Create explicit pcsc-lite requrement to assure recent pcsc-lite fix [rhel-8.4.0.z], bump release # respin.
 * Thu Jun 24 2021 Jack Magne <jmagne@redhat.com> - 1.1.2-20
