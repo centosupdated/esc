@@ -1,6 +1,6 @@
 Name: esc 
 Version: 1.1.2
-Release: 18%{?dist}
+Release: 22%{?dist}
 Summary: Enterprise Security Client Smart Card Client
 License: GPL+
 URL: http://directory.fedora.redhat.com/wiki/CoolKey 
@@ -36,7 +36,9 @@ BuildRequires: gtk3-devel
 BuildRequires: gjs-devel
 
 
-Requires: pcsc-lite nss nspr
+Requires: pcsc-lite >= 1.8.23-4.1
+Requires: pcsc-lite-ccid >= 1.4.29-5.1
+Requires: nss nspr
 Requires: dbus
 Requires: opensc
 Requires: gjs
@@ -153,6 +155,13 @@ cp %{escname}/esc/LICENSE $RPM_BUILD_ROOT/%{docdir}
 %{_datadir}/%{appdir}/esc.desktop
 
 %changelog
+* Fri Jul 02 2021 Jack Magne <jmagne@redhat.com> - 1.1.2-22
+- Resolves: rhbz#1972570 - Create explicit pcsc-lite requrement to assure recent pcsc-lite fix [rhel-8.4.0.z], z stream respin.
+- Adjust final pcsc-lite package requirement.
+* Fri Jun 25 2021 Jack Magne <jmagne@redhat.com> - 1.1.2-20
+- Resolves: rhbz#1972570 - Create explicit pcsc-lite requrement to assure recent pcsc-lite fix [rhel-8.4.0.z], z stream respin.
+* Thu Jun 24 2021 Jack Magne <jmagne@redhat.com> - 1.1.2-19
+- Resolves: rhbz#1972570 - Create explicit pcsc-lite requrement to assure recent pcsc-lite fix [rhel-8.4.0.z]
 * Tue Mar 30 2021 Jack Magne <jmagne@redhat.com> - 1.1.2-18
 - Related: rhbz#1870715 - HP Keyboard does not list the certificates on an enrolled smart card.
 - Re-spin with greater release number, to apease tps tests.
