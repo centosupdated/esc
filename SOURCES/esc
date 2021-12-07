@@ -18,35 +18,7 @@
 # END COPYRIGHT BLOCK
 
 
-function processArgs {
-
-    for arg in $1
-    do
-
-        if [ $arg == "--version" ]
-        then
-            echo ""
-            echo "Smart Card Manager: Version: $VERSION ."
-            echo ""
-            exit 0
-        fi
-
-        if [ $arg == "--help" ]
-        then
-            echo ""
-            echo "Smart Card Manager: GUI tool to manage smart cards."
-            echo "Run by selecting from the system menu or by typing , esc  at the terminal."
-            echo ""
-            exit 0
-        fi
-
-    done
-}
-
-processArgs $*
-
-
-ESC_PATH=$LIBDIR/esc-1.1.2
+ESC_PATH=/usr/lib64/esc-1.1.2
 ESC_BIN=esc.js
 ESC_EXEC=gjs
 
@@ -56,7 +28,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$ESC_PATH/lib
 
 cd $ESC_PATH
 
-$ESC_EXEC --include-path  $ESC_PATH ./$ESC_BIN &
+$ESC_EXEC ./$ESC_BIN &
 
 exit 0
 
