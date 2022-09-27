@@ -1,6 +1,6 @@
 Name: esc 
 Version: 1.1.2
-Release: 15%{?dist}
+Release: 16%{?dist}
 Summary: Enterprise Security Client Smart Card Client
 License: GPL+
 URL: http://directory.fedora.redhat.com/wiki/CoolKey 
@@ -20,6 +20,7 @@ Patch9: esc-1.1.2-fix9.patch
 Patch10: esc-1.1.2-fix10.patch
 Patch11: esc-1.1.2-fix11.patch
 Patch12: esc-1.1.2-fix12.patch
+Patch13: esc-1.1.2-fix13.patch
 
 
 #BuildRequires: doxygen fontconfig-devel
@@ -96,6 +97,7 @@ cryptographic smartcards.
 %patch10 -p1 -b .fix10
 %patch11 -p1 -b .fix11
 %patch12 -p1 -b .fix12
+%patch13 -p1 -b .fix13
 
 
 %build
@@ -166,6 +168,9 @@ chrpath --delete $RPM_BUILD_ROOT/%{escdir}/lib/libcoolkeymgr-1.0.so
 %{_datadir}/%{appdir}/esc.desktop
 
 %changelog
+* Wed Jun 29 2022 Jack Magne <jmagne@redhat.com> - 1.1.2-16
+Resolves: rhbs #2050849
+- Bug 2050849 - Volkswagen Siemens CardOS M4.4 and 5.0 cards display incorrect status in ESC [RHEL 9.1]
 * Thu Dec 16 2021 Jack Magne <jmagne@redhat.com> - 1.1.2-15
 Resolves: rhbs #2007544,2000928,2000929
 - Appease rpminspect
